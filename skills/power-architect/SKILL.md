@@ -1,6 +1,6 @@
 ---
 name: power-architect
-description: Integrated architecture + TDD workflow that runs Matt Pocock's skills (grilling, domain modeling, deep-module design, specs, tracer-bullet tickets, two-axis review, retros) and Jesse Vincent's Superpowers (implementation plans, subagent-driven TDD execution, systematic debugging, verification, branch finishing) as one pipeline. Use when the user asks to design, architect, spec, plan, implement, debug, review, or finish software work, or invokes /power-architect:grill, :design-interface, :to-spec, :plan, :build, :debug, :review, :verify, :finish, :retro, or :setup-tracker.
+description: Integrated architecture + TDD workflow that runs Matt Pocock's skills (grilling, domain modeling, deep-module design, specs, tracer-bullet tickets, two-axis review, retros) and Jesse Vincent's Superpowers (implementation plans, subagent-driven TDD execution, systematic debugging, verification, branch finishing) as one pipeline. Use when the user asks to design, architect, spec, plan, implement, debug, review, or finish software work, manage project work, or read or publish BookStack wiki pages, or invokes /power-architect:grill, :design-interface, :to-spec, :plan, :build, :debug, :review, :verify, :finish, :retro, or :setup-tracker.
 ---
 
 # Power Architect
@@ -35,7 +35,7 @@ What Power Architect adds is only the glue: which phase comes next, which method
 
 Shared references: [references/testing.md](references/testing.md) (good tests, mocking, TDD rules) and [references/glossary-and-adr.md](references/glossary-and-adr.md) (file formats).
 
-For an explicit request to read or publish a Knowledge Doc in the tracker wiki, select the adapter from the repo's `## Tracker` section as above and follow its wiki instructions when available.
+For a request to read or publish content in BookStack, use [references/bookstack.md](references/bookstack.md). This workflow does not require a Tracker.
 
 ## Scope Tier
 

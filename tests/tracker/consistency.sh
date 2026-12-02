@@ -18,5 +18,7 @@ chk "no Jira outside the adapter"               0 'Jira'                        
 chk "no Confluence outside the adapter"         0 'Confluence'                                          $NEUTRAL
 chk "no Plane tools outside the adapter"       0 'workitem_relation'                                   $NEUTRAL
 chk "no BookStack outside the adapter"         0 'BookStack'                                           $NEUTRAL
+chk "Plane setup and phases use no BookStack listing" 0 'get_books'                                    $R/tracker-plane.md
+chk "BookStack workflow does not use Tracker selection" 0 '## Tracker'                                $R/bookstack.md
 [ "$fail" -eq 0 ] && echo "consistency OK"
 exit "$fail"

@@ -72,8 +72,10 @@ cp -r templates/docs ./docs
 
 In Tracker mode the selected adapter holds the specs, plans, work items and status. The repo holds the versioned Knowledge Docs (`GLOSSARY.md`, ADRs, DESIGN.md, AGENTS.md). Without a `## Tracker` section the pipeline runs in Local Files mode.
 
-- **Plane + BookStack.** Connect the `plane` and `bookstack` MCP servers in your client. Select an existing Plane project and a writable BookStack book with `/power-architect:setup-tracker plane`. The command confirms the state mapping and writes the repo's `## Tracker` section. Plane holds work items and uses Cycles for Sprints. BookStack holds PRDs and plans, and the skill can look up or publish ADRs and runbooks there on request. For the supported BookStack MCP package and write setting, see the [Plane adapter](skills/power-architect/references/tracker-plane.md#install).
+- **Plane.** Connect the `plane` MCP server and run `/power-architect:setup-tracker plane` to select a project and confirm the state mapping. Plane holds the spec, plan, work items and Cycles. The skill uses Project Pages when the server exposes them through MCP and a dedicated Plane work item for each spec otherwise. See the [Plane adapter](skills/power-architect/references/tracker-plane.md#install).
 - **Jira + Confluence.** Connect and sign in to the Atlassian Rovo MCP server. Run `/power-architect:setup-tracker jira` to select a Jira Cloud project with a Scrum board and a Confluence space, confirm status mapping, and write the repo's `## Tracker` section.
+
+**BookStack wiki.** Ask Power Architect to read or publish a BookStack page directly, with any tracker or in Local Files mode. See the [BookStack workflow](skills/power-architect/references/bookstack.md).
 
 **Mapping:** a spec becomes a Spec Page; clusters of user stories become Epics; user stories become Stories with Acceptance Criteria; plan tasks (Small) or tickets (Large) become Sub-tasks. You create and fill Sprints; the agent never touches them.
 
