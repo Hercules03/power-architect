@@ -71,11 +71,10 @@ The reviewer marks each **Then** line ✅ or ❌, quoting the trace line that sh
 
 ## Locality check
 
-The Tracker contract and every phase file must stay tracker-neutral. Only a Tracker Adapter may name its tracker's tools or formats. Run from the repo root:
+The Tracker contract and every phase file must stay tracker-neutral. Only a Tracker Adapter may name its tracker's tools or formats. Run from the repo root.
 
 ```sh
-grep -rniE 'jira|rovo|mcp__|atlassian|confluence|\bADF\b' skills/ \
-  | grep -v 'skills/power-architect/references/tracker-jira.md'
+sh tests/tracker/consistency.sh
 ```
 
 **Pass:** no output. Any line printed names a tracker detail outside its adapter.

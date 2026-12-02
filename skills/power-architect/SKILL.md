@@ -35,6 +35,8 @@ What Power Architect adds is only the glue: which phase comes next, which method
 
 Shared references: [references/testing.md](references/testing.md) (good tests, mocking, TDD rules) and [references/glossary-and-adr.md](references/glossary-and-adr.md) (file formats).
 
+For an explicit request to read or publish a Knowledge Doc in the tracker wiki, select the adapter from the repo's `## Tracker` section as above and follow its wiki instructions when available.
+
 ## Scope Tier
 
 `/power-architect:to-spec` assigns a tier, and later phases route on it. The user can override it.

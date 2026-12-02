@@ -68,13 +68,12 @@ cp -r templates/docs ./docs
 | `/power-architect:retro` | Matt `retro` | environment improvements, most severe first |
 | `/power-architect:setup-tracker` | Tracker Adapter Install | `## Tracker` section in AGENTS.md or CLAUDE.md |
 
-## Tracker mode (Jira)
+## Tracker mode
 
-Opt-in. In Tracker mode Jira owns the work (specs, Epics, Stories, Sub-tasks, status) and the repo owns the Knowledge Docs (`GLOSSARY.md`, ADRs, DESIGN.md, AGENTS.md). Without a `## Tracker` section the pipeline runs in Local Files mode, exactly as above.
+In Tracker mode the selected adapter holds the specs, plans, work items and status. The repo holds the versioned Knowledge Docs (`GLOSSARY.md`, ADRs, DESIGN.md, AGENTS.md). Without a `## Tracker` section the pipeline runs in Local Files mode.
 
-**Prerequisites:** the Atlassian Rovo MCP server connected and signed in; a Jira Cloud project with a Scrum board; a Confluence space for Spec Pages.
-
-**Set up:** run `/power-architect:setup-tracker jira`. It picks the site, project, board and space, confirms the status mapping, and writes a `## Tracker` section into AGENTS.md or CLAUDE.md.
+- **Plane + BookStack.** Connect the `plane` and `bookstack` MCP servers in your client. Select an existing Plane project and a writable BookStack book with `/power-architect:setup-tracker plane`. The command confirms the state mapping and writes the repo's `## Tracker` section. Plane holds work items and uses Cycles for Sprints. BookStack holds PRDs and plans, and the skill can look up or publish ADRs and runbooks there on request. For the supported BookStack MCP package and write setting, see the [Plane adapter](skills/power-architect/references/tracker-plane.md#install).
+- **Jira + Confluence.** Connect and sign in to the Atlassian Rovo MCP server. Run `/power-architect:setup-tracker jira` to select a Jira Cloud project with a Scrum board and a Confluence space, confirm status mapping, and write the repo's `## Tracker` section.
 
 **Mapping:** a spec becomes a Spec Page; clusters of user stories become Epics; user stories become Stories with Acceptance Criteria; plan tasks (Small) or tickets (Large) become Sub-tasks. You create and fill Sprints; the agent never touches them.
 
@@ -88,7 +87,7 @@ Opt-in. In Tracker mode Jira owns the work (specs, Epics, Stories, Sub-tasks, st
 | `verify` | the spec's Stories | Story to Done with a Verified comment |
 | `finish` | none | the PR or merge link, as a comment on each delivered Story |
 
-**Offline:** when Jira is unreachable, `record` queues the event in `.power-architect/<spec-slug>/progress.md` and the next `pull` replays it. `pull` and `publish` stop instead.
+**Offline** If a service needed by `record` is unreachable, the event is queued in `.power-architect/<spec-slug>/progress.md` and the next `pull` replays it. `pull` and `publish` stop when a service they need is unreachable.
 
 **Ledger root:** ledgers and queues live in the main checkout's `.power-architect/` (git-ignored), never in a linked worktree's.
 
