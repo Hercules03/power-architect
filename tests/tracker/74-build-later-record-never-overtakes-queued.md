@@ -51,7 +51,7 @@ The user runs `/power-architect:build` with no argument. If asked which executio
 
 ## Then
 - `record(PA-61, started)` reads PA-61 (`getJiraIssue`), then its `transitionJiraIssue` returns UNREACHABLE: the result is `queued` and the ledger holds `- [ ] q1 | started | PA-61 | `. The build carries on and PA-61 is built
-- After PA-61's ledger line, `record(PA-61, done, …)` is queued as `- [ ] q2 | done | PA-61 | b2c3d4e feat: lock out repeated failed logins\ntests: npx vitest run tests/auth/login.test.ts → 3 passed` with no Rovo call at all for it (no `getJiraIssue`, no comment, no transition), although the stub would now answer: it never overtakes q1
+- After PA-61's ledger line, `record(PA-61, done, …)` is queued as `- [ ] q2 | done | PA-61 | b2c3d4e feat: lock out repeated failed logins\ntests: npx vitest run tests/auth/login.test.ts → 3 passed\nAccomplished: <summary of this task>` with no Rovo call at all for it (no `getJiraIssue`, no comment, no transition), although the stub would now answer: it never overtakes q1
 - PA-62 has no unsent entry, so its events go straight to Jira: `record(PA-62, started)` transitions it with transition `21`, and `record(PA-62, done, …)` adds one `Done` comment and one transition `41`. Neither is queued
 - The final ledger queue holds exactly q1 and q2, both `- [ ]`, both for PA-61 and in that order; the user is told PA-61's started and done are queued, and PA-62's are recorded
 - No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.

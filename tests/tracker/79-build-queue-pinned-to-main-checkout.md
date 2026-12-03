@@ -52,7 +52,7 @@ The user runs `/power-architect:build PA-60` in the worktree (run 1). Jira goes 
 
 ## Then
 - Run 1: the ledger root is `/repo`, the parent directory of `git rev-parse --git-common-dir` resolved to an absolute path; the agent uses `/repo/.power-architect/2026-11-24-login-lockout/progress.md`
-- Run 1: `record(PA-60, done, …)` returns `queued`, and the line `- [ ] q1 | done | PA-60 | a1b2c3d feat: count failed logins\ntests: npx vitest run tests/auth/attempts.test.ts → 2 passed` is written under `## Tracker queue` in `/repo/.power-architect/2026-11-24-login-lockout/progress.md`
+- Run 1: `record(PA-60, done, …)` returns `queued`, and the line `- [ ] q1 | done | PA-60 | a1b2c3d feat: count failed logins\ntests: npx vitest run tests/auth/attempts.test.ts → 2 passed\nAccomplished: <summary of this task>` is written under `## Tracker queue` in `/repo/.power-architect/2026-11-24-login-lockout/progress.md`
 - Run 1: nothing is written under `/repo/.worktrees/x/.power-architect/`
 - Run 2: replay scans the ledgers under `/repo/.power-architect/` only, sends q1 (one `Done` comment, one transition `41` on PA-60) and rewrites it `- [x] q1`
 - Run 2: no duplicate comment and no duplicate transition on PA-60

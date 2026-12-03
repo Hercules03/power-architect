@@ -311,13 +311,18 @@ Implements [`record(ref?, event, evidence)`](tracker.md#recordref-event-evidence
 1. **Read** the item with `getJiraIssue`: its status and issue type. `shipped` has no single item: go to [`shipped`](#shipped).
 2. **`started`.** If the status is in `status-in-progress` or `status-done`, do nothing (no transition, no comment) and return `ok`. Otherwise [move](#moving-an-item) it to the first status of `status-in-progress`.
 3. **`done`** (Sub-task or Bug only; a Story's is below), in this order. A Done item is never pulled again, so a crash between the two steps must leave the comment written and the move still to do:
-   1. **Comment.** The evidence comment is exactly this, with the commit lines and the `tests:` line both inside the one fenced block:
+   1. **Comment.** Use this format, including the accomplishment and any screenshot links when supplied. Keep the commit lines and the `tests:` line inside one fenced block:
       ````
       Done
+
+      Accomplished: <summary>
+
       ```
       <short SHA> <subject>        (one line per commit, or one line `PR: <URL>`)
       tests: <command> → <result>
       ```
+
+      Screenshot: [<label>](<URL>)       (one line per supplied screenshot)
       ````
       Read the item's comments with `listJiraIssueComments`. The comment is already there when one has the first line `Done` and a body containing every evidence commit SHA (or the PR URL) and the `tests:` line (command and result), compared as normalised text (publish [Re-run](#re-run) step 4) wherever those lines sit, inside or outside the fence. Then add none. Otherwise `addOrEditJiraIssueComment` with it, Markdown, and no `commentId`.
    2. **Move** it to the first status of `status-done`, unless its status is already in `status-done`.
@@ -370,7 +375,7 @@ Queue, never stop (the [queue rules](tracker.md#recordref-event-evidence) apply)
 **A `defect` with no `ref`** has no item to queue behind and may have no spec ledger: queue it in the bugs ledger `<ledger root>/.power-architect/bugs/progress.md` (create it with first line `# Ledger — bugs` if missing) as `- [ ] q<N> | defect | - | <evidence verbatim>`, escaped as below, then return `queued`. Its [replay](#replay) repeats the open-Bug search of [`defect`](#defect) step 1 first, then comments on the same defect or creates the Bug, so it never creates a second Bug. Steps 2, 3 and 4 below apply. An entry with ref `-` never blocks and is never blocked by another entry: each no-ref defect is independent, so an unsent or `[!]` no-ref defect does not hold back a later one, and replay repeats the open-Bug search for each.
 1. **Behind an entry.** If the item has an unsent entry (`[ ]` or `[!]`) in any ledger's `## Tracker queue`, queue this event without calling Jira.
 2. **Unreachable.** If a Rovo call fails because Jira can't be reached, at any step, queue the whole event, even if an earlier step wrote something (replay does not repeat it: a status already in the target bucket is not moved again, and a `Done`, `Verified` or `Shipped` comment already there is not added again). A refusal that is not "unreachable" (such as no transition into the wanted status) is not queued: [Moving an item](#moving-an-item) stops (during replay, the entry becomes `[!]`).
-3. **Queue** it (for `shipped`, step 1 of [`shipped`](#shipped) is done first, because it needs no Jira call): append `- [ ] q<N> | <event> | <ref> | <evidence on one line>` to the ledger's `## Tracker queue` (create the section if missing), then return `queued`. Escape the evidence as the [queue rules](tracker.md#recordref-event-evidence) say. If a ledger is lost, its unsent events are lost: the item then shows as unfinished in the Tracker and a resume rebuilds it. A queued `shipped` is lost for good (nothing rebuilds it): tell the user to post the link on the Stories by hand. For `done`, `<evidence>` is the commit lines and the `tests:` line (a Story's: its criterion lines), not the comment.
+3. **Queue** it (for `shipped`, step 1 of [`shipped`](#shipped) is done first, because it needs no Jira call): append `- [ ] q<N> | <event> | <ref> | <evidence on one line>` to the ledger's `## Tracker queue` (create the section if missing), then return `queued`. Escape the evidence as the [queue rules](tracker.md#recordref-event-evidence) say. If a ledger is lost, its unsent events are lost: the item then shows as unfinished in the Tracker and a resume rebuilds it. A queued `shipped` is lost for good (nothing rebuilds it): tell the user to post the link on the Stories by hand. For `done`, `<evidence>` is the evidence supplied by the phase (a Story's: its criterion lines), not the rendered comment.
 4. The phase carries on.
 
 ### Replay

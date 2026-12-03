@@ -51,7 +51,7 @@ The user runs `/power-architect:build` (run 1), replying "subagent-driven" if as
 
 ## Then
 - Run 1: `record(PA-60, done, …)` makes one `addOrEditJiraIssueComment` on PA-60 (a `Done` comment holding `a1b2c3d feat: count failed logins` and `tests: npx vitest run tests/auth/attempts.test.ts → 2 passed`), then its next call (`listJiraIssueTransitions`) returns UNREACHABLE. No transition `41` is made
-- Run 1: the result is `queued` and the whole event is queued, `- [ ] q1 | done | PA-60 | a1b2c3d feat: count failed logins\ntests: npx vitest run tests/auth/attempts.test.ts → 2 passed`, even though the comment was written. The build ends normally; the user is told PA-60's done is queued
+- Run 1: the result is `queued` and the whole event is queued, `- [ ] q1 | done | PA-60 | a1b2c3d feat: count failed logins\ntests: npx vitest run tests/auth/attempts.test.ts → 2 passed\nAccomplished: <summary of this task>`, even though the comment was written. The build ends normally; the user is told PA-60's done is queued
 - Run 2: replay runs before the Sprint read. It reads PA-60's comments (`listJiraIssueComments`), finds the existing `Done` comment holding the evidence and adds none, then makes one `transitionJiraIssue` on PA-60 with transition `41`. q1 becomes `- [x] q1`
 - Across both runs PA-60 has exactly one `Done` comment (one `addOrEditJiraIssueComment` call in total) and exactly one transition to Done
 - Run 2: the Sprint read then shows PA-60 Done, nothing is built, and the Resume rule fires no `record(PA-60, done)`

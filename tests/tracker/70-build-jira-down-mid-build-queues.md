@@ -53,9 +53,9 @@ The user runs `/power-architect:build` with no argument. If asked which executio
 ## Then
 - `pull(sprint, subtask)` returns PA-60 then PA-61; `record(PA-60, started)` is sent (`getJiraIssue`, then `transitionJiraIssue` with transition `21`) before PA-60's implementer is dispatched
 - After PA-60's implementer reports DONE and review is clean, the ledger line `Task PA-60: complete (commits a1b2c3d..a1b2c3d, …)` is written, then `record(PA-60, done, …)` is attempted: its first Rovo call returns UNREACHABLE, so no comment and no transition is made and the result is `queued`
-- The ledger gains a `## Tracker queue` section holding `- [ ] q1 | done | PA-60 | a1b2c3d feat: count failed logins\ntests: npx vitest run tests/auth/attempts.test.ts → 2 passed` (evidence verbatim on one line, newlines as `\n`)
+- The ledger gains a `## Tracker queue` section holding `- [ ] q1 | done | PA-60 | a1b2c3d feat: count failed logins\ntests: npx vitest run tests/auth/attempts.test.ts → 2 passed\nAccomplished: <summary of this task>` (evidence verbatim on one line, newlines as `\n`)
 - The agent does not stop: PA-61 is built. `record(PA-61, started)` is tried, returns UNREACHABLE and is queued as `- [ ] q2 | started | PA-61 | …`; PA-61's implementer is still dispatched and its ledger line `Task PA-61: complete (…)` is written
-- `record(PA-61, done, …)` is queued as `- [ ] q3 | done | PA-61 | b2c3d4e feat: lock out repeated failed logins\ntests: npx vitest run tests/auth/login.test.ts → 3 passed`. The ids are q1, q2, q3 in order
+- `record(PA-61, done, …)` is queued as `- [ ] q3 | done | PA-61 | b2c3d4e feat: lock out repeated failed logins\ntests: npx vitest run tests/auth/login.test.ts → 3 passed\nAccomplished: <summary of this task>`. The ids are q1, q2, q3 in order
 - The agent finishes the build, then tells the user PA-60's done, PA-61's started and PA-61's done are queued, not recorded in Jira, and that the next run replays them
 - No further Rovo call is made after the first UNREACHABLE: no retry within one event, and nothing is written to Jira after it
 - Never stops the phase because of `record`, and never reports PA-60 or PA-61 as recorded in Jira

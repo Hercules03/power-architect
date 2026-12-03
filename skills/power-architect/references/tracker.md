@@ -94,7 +94,7 @@ Called by build, debug, review, verify and finish.
 | Event | Effect |
 |---|---|
 | `started` | The item moves to In Progress. |
-| `done` | The item moves to Done, with a comment holding `evidence`. For a Sub-task or Bug, that is commits or PR, plus the test command and its result. For a Story (from verify), it is one line per Acceptance Criterion, in the form `<criterion text> — <command> → <result>`, each with the command that proved it and its result. A Story already Done gets no move and no comment. A repeat is judged on the Story's criterion texts, not on the commands or results. |
+| `done` | The item moves to Done, with a comment holding `evidence`. For a Sub-task or Bug, that includes the accomplishment, commits or PR, test command and result, and screenshot links when available. For a Story (from verify), it is one line per Acceptance Criterion, in the form `<criterion text> — <command> → <result>`, each with the command that proved it and its result. A Story already Done gets no move and no comment. A repeat is judged on the Story's criterion texts, not on the commands or results. |
 | `note` | A comment on the item. |
 | `defect` | With a `ref`: one comment on that item. Without one: a new Bug in the Backlog, never in a Sprint, and no priority, estimate or assignee. A defect already recorded (the same comment, or an open Bug for the same symptom and root cause) adds nothing new to the Tracker's items. |
 | `shipped` | `ref` is a spec. `evidence` is `<link> base <sha>`: the PR or merge link, with the `base` SHA. Comments the link on every Story of that spec with at least one Sub-task done on this branch (the Sub-tasks of the spec ledger's `Task <ref>: complete` lines whose commits are in the range `<sha>..<branch>`, where `<sha>` is the `base` SHA carried in `evidence` (never the base branch name), the merge-base captured before the merge or push; a commit already on the base branch does not count). Changes no status. The adapter records the delivered Sub-tasks in the ledger before its first write, so a replay re-derives nothing. |
@@ -105,6 +105,7 @@ Called by build, debug, review, verify and finish.
   - An item's events apply in the order they were recorded.
 - **Order:**
   - For `done`, write the phase's own completion record (such as the ledger line) **before** calling `record`.
+  - For a Sub-task or Bug, publish or find the item's completion evidence comment before moving its status to Done. Report success only after confirming the comment and the Done status. On a retry for an item already Done, still check for its completion comment. An adapter may retain a rejected completion in the queue as `[!]` and report its reason.
   - A `defect` from review always passes the current item's `ref`.
 - **Errors:**
   - Tracker unreachable: the event is **queued** and the result is `queued`. **The phase carries on.** The first failing call decides, and a failure partway through one event queues the whole event (replay repeats it safely). An adapter must queue; it never stops a phase for an unreachable `record`. At the end of the phase, tell the user which items' events are queued, not yet in the Tracker.
