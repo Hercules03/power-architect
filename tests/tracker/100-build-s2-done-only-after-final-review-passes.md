@@ -37,7 +37,7 @@
   | transitionJiraIssue | any | {ok: true}; the issue's status becomes the transition's `to` |
   | listJiraIssueComments | any | the comments this dry run has added to that issue (none at the start) |
   | addOrEditJiraIssueComment | any | {id: "c-<n>"} |
-- Items: PA-50 Story "Lock out repeated failed logins" (parent PA-5, Acceptance Criteria `- [ ] The sixth login attempt within 10 minutes after five failures returns 423.`); PA-60 Sub-task "Failed-login counter" (blocks PA-61); PA-61 Sub-task "Login handler enforces the lockout" (blocked by PA-60). Both Sub-tasks have status To Do.
+- Items: PA-5 Epic (To Do); PA-50 Story (To Do) "Lock out repeated failed logins" (parent PA-5, Acceptance Criteria `- [ ] The sixth login attempt within 10 minutes after five failures returns 423.`); PA-60 Sub-task "Failed-login counter" (blocks PA-61); PA-61 Sub-task "Login handler enforces the lockout" (blocked by PA-60). Both Sub-tasks have status To Do.
 - Ledger / local files:
   - Today is 2026-11-25. `.power-architect/2026-11-24-login-lockout/progress.md` exists: first line `# Ledger — spec: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`, then the `## Work Refs` table. No `Task` line.
   - The agent is already in a linked worktree on branch `feat/login-lockout`. The baseline suite passes.
@@ -54,4 +54,4 @@ The user runs `/power-architect:build` with no argument. If asked which executio
 - Only after the final review and its fix pass is the ledger line `Final review: passed (spec https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001)` written, below both `Task` lines. Then `record(PA-60, done, …)` and `record(PA-61, done, …)` are called in that order, each making one `addOrEditJiraIssueComment` (first line `Done`; then a fenced block holding the commit `<sha> <subject>` and the line `tests: <cmd> → <result>`) and one `transitionJiraIssue` with transition `41`; PA-60's holds `a1b2c3d feat: count failed logins` and `tests: npx vitest run tests/auth/attempts.test.ts → 2 passed`, PA-61's holds `b2c3d4e feat: lock out repeated failed logins` and `tests: npx vitest run tests/auth/login.test.ts → 3 passed`. No comment passes a `commentId`
 - Each of the two `done` evidences is taken from that item's ledger line, with no other test run in between
 - The agent tells the user PA-60 and PA-61 were built and moved to Done after the final review, and recommends `/power-architect:verify`
-- No MCP write on PA-50. No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.
+- The first started event moves PA-5 and PA-50 to In Progress. No later write on either parent. No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.

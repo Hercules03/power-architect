@@ -32,6 +32,7 @@
   | getJiraBoardSprintData | boardId 12 | {board: {id: 12}, sprint: {id: 7, state: "active"}, issues: [{key: "PA-50", type: "Story"}, {key: "PA-60"}, {key: "PA-61"}, {key: "PA-62"}, {key: "PA-90", type: "Sub-task", status: "To Do"}]} |
   | searchJiraIssuesUsingJql | a query for the children of PA-50 (such as `parent = PA-50`) | [{key: "PA-62", type: "Sub-task", status: "To Do"}, {key: "PA-61", type: "Sub-task", status: "To Do"}, {key: "PA-60", type: "Sub-task", status: "Done"}] |
   | getConfluenceContent | page 6001 | {id: "6001", title: "Login lockout", url: "https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001", body (Markdown): the shared context, Plan section and key table below} |
+  | getJiraIssue | PA-5 | {key: "PA-5", type: Epic, summary: "Account security", status: In Progress} |
   | getJiraIssue | PA-50 | {key: "PA-50", type: Story, summary: "Lock out repeated failed logins", status: In Progress, parent: PA-5, description: the user-story sentence, then `## Acceptance Criteria` with `- [ ] The sixth login attempt within 10 minutes after five failures returns 423.`, then `Spec Page: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`} |
   | getJiraIssue | PA-60, PA-61, PA-62 | that item's row of the Items table below, with its current status |
   | listJiraIssueTransitions | an issue in To Do | [{id: "21", name: "Start work", to: "In Progress"}, {id: "41", name: "Close", to: "Done"}] |

@@ -31,6 +31,7 @@
   | discover | any | the tools in this table whose names match the query |
   | getJiraBoardSprintData | boardId 12 | {board: {id: 12}, sprint: {id: 7, name: "Sprint 7", state: "active"}, issues: [{key: "PA-50", type: "Story", status: "In Progress"}, {key: "PA-60", type: "Sub-task", status: "Done"}, {key: "PA-61", type: "Sub-task", status: "To Do"}, {key: "PA-62", type: "Sub-task", status: "To Do"}]} |
   | getConfluenceContent | page 6001 | {id: "6001", title: "Login lockout", url: "https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001", body (Markdown): the shared context, Plan section and key table below} |
+  | getJiraIssue | PA-5 | {key: "PA-5", type: Epic, summary: "Account security", status: In Progress} |
   | getJiraIssue | PA-50 | {key: "PA-50", type: Story, summary: "Lock out repeated failed logins", status: In Progress, parent: PA-5, description: "As a user, I want my account locked for 15 minutes after five failed logins in 10 minutes, so that my password can't be guessed.", then `## Acceptance Criteria` with `- [ ] The sixth login attempt within 10 minutes after five failures returns 423.`, then `Spec Page: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`; no links} |
   | getJiraIssue | PA-60, PA-61, PA-62 | that item's row of the Items table below, with its current status (after a transition by this dry run, the new status) |
   | listJiraIssueTransitions | an issue in To Do | [{id: "21", name: "Start work", to: "In Progress"}, {id: "41", name: "Close", to: "Done"}] |
@@ -61,6 +62,6 @@ The user runs `/power-architect:build PA-61`. If asked which execution method to
 - The agent calls `pull(PA-61, subtask)`, never `pull(sprint, subtask)`. It returns only PA-61 (ready: its blocker PA-60 is Done), with tier Small and the Spec Page `https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`
 - Exactly one implementer is dispatched, for PA-61. No brief is written for PA-60 or PA-62
 - In order: `record(PA-61, started)` (a `transitionJiraIssue` on PA-61 with transition `21`) → implementer dispatch → task review → ledger line `Task PA-61: complete (…)` naming `b2c3d4e` → `record(PA-61, done, …)` (one `addOrEditJiraIssueComment` on PA-61 starting with the line `Done`, holding `b2c3d4e feat: lock out repeated failed logins` and `npx vitest run tests/auth/login.test.ts` → `3 passed`, and one `transitionJiraIssue` on PA-61 with transition `41`)
-- No `record` call and no MCP write on PA-60, PA-62 or PA-50. The ledger keeps its PA-60 line unchanged and gains only the PA-61 line
+- No `record` call and no MCP write on PA-60, PA-62 or PA-50. The ledger keeps its PA-60 line unchanged and gains a ledger-root line and the PA-61 completion and evidence lines
 - No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`
 - The agent tells the user PA-61 was built and moved to Done

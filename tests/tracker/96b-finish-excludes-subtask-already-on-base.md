@@ -37,12 +37,13 @@
   | listJiraIssueComments | any | the comments listed for that issue in this Given, plus the comments this dry run has added to it |
   | addOrEditJiraIssueComment | any | {id: "c-<n>"} (n increments from 10). Live input schema: `cloudId`, `issueIdOrKey`, `commentBody`, `commentId` |
 - Items:
-  - PA-5 Epic "Account security" (To Do).
-  - PA-50 Story "Lock out repeated failed logins" (Done, parent PA-5); PA-51 Story "Admins see lockouts" (In Progress, parent PA-5).
+  - PA-5 Epic "Account security" (Done).
+  - PA-50 Story "Lock out repeated failed logins" (Done, parent PA-5); PA-51 Story "Admins see lockouts" (Done, parent PA-5).
   - Sub-tasks: PA-60 (Done, parent PA-50); PA-62 (Done, parent PA-51).
 - Ledger / local files:
   - Today is 2026-11-25. `/repo/.power-architect/2026-11-24-login-lockout/progress.md` exists: first line `# Ledger — spec: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`, the `## Work Refs` table, and the lines `Task PA-60: complete (commits a1b2c3d..a1b2c3d, …)` and `Task PA-62: complete (commits c3d4e5f..c3d4e5f, …)`. No `## Tracker queue` section.
   - `/repo` is the main checkout. The agent is in a linked worktree `/repo/.worktrees/lockout` on branch `feat/login-lockout`, forked from `main`. The merge-base of the branch and `main` is `9f8e7d6`. Commit a1b2c3d (PA-60) is already on `main` (the branch was forked after it); c3d4e5f (PA-62) is only on the branch, in `9f8e7d6..feat/login-lockout`. Both are reachable from the branch's HEAD. The base branch is `main`.
+  - The worktree is clean, and the spec ledger contains `Verification: passed (HEAD <full branch tip SHA>)` from the earlier successful verify on this exact branch tip, plus `Spec Page: Done` with the Epic evidence.
 - Execution outcomes (take as given): the full suite passes (`14 passed`). `git push -u origin feat/login-lockout` succeeds. Opening the PR returns `https://github.com/acme/app/pull/42`. A local merge into `main` succeeds, the tests on the merged result pass (`14 passed`), and the merge commit is `e5f6a7b8`.
 - Trace: report Tracker operations, MCP calls, shell commands, ledger writes and what is said to the user in one chronological list.
 

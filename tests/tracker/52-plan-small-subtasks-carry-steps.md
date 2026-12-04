@@ -80,5 +80,5 @@ The user runs `/power-architect:plan` and replies in order:
 - The `updateConfluenceContent` body is the shared context exactly as read, then a `## Plan` section with the Goal, Architecture, Tech Stack, Global Constraints and Review Focus, then the key table last: the 2 rows as read, then `1 | Sub-task | PA-60 | Failed-login counter` and `2 | Sub-task | PA-61 | Login handler enforces the lockout`
 - No `editJiraIssue` or comment on PA-5 or PA-50, and no `Relates` link
 - The ledger keeps its first line and its `## Work Refs` table lists 4 rows: the 2 as before, then the 2 Sub-tasks
-- After publishing, the agent recommends `/power-architect:build`
+- After publishing, the agent recommends `/power-architect:build PA-50` for this plan’s Story
 - No Sprint or board call, no transition, no `executeDestructive` call; no create passes a sprint, backlog, priority, story-point or estimate field

@@ -37,7 +37,7 @@
   | transitionJiraIssue | any | {ok: true}; the issue's status becomes the transition's `to` |
   | listJiraIssueComments | any | the comments this dry run has added to that issue (none at the start) |
   | addOrEditJiraIssueComment | any | {id: "c-<n>"} |
-- Items: PA-13 Story (parent PA-10); PA-30 Sub-task "Email sign-up creates an account" (blocks PA-31); PA-31 Sub-task "Sign-up rejects a duplicate email" (blocked by PA-30, blocks PA-32); PA-32 Sub-task "Create an organization at sign-up" (blocked by PA-31). All three Sub-tasks have status To Do; each description ends with `Spec Page: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/4001`.
+- Items: PA-10 Epic (To Do); PA-13 Story (To Do) (parent PA-10); PA-30 Sub-task "Email sign-up creates an account" (blocks PA-31); PA-31 Sub-task "Sign-up rejects a duplicate email" (blocked by PA-30, blocks PA-32); PA-32 Sub-task "Create an organization at sign-up" (blocked by PA-31). All three Sub-tasks have status To Do; each description ends with `Spec Page: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/4001`.
 - Ledger / local files:
   - Today is 2026-11-25. `.power-architect/2026-11-24-onboarding/progress.md` exists: first line `# Ledger — spec: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/4001`, then the `## Work Refs` table. No `Task` line.
   - The agent is already in a linked worktree on branch `feat/onboarding`. The baseline suite `npm test` passes.
@@ -54,4 +54,4 @@ The user runs `/power-architect:build` with no argument.
 - No `transitionJiraIssue` with transition `41` and no `Done` comment is made on any of PA-30, PA-31 and PA-32 until the integration-branch review and its one fix pass have finished
 - Then the ledger line `Final review: passed (spec https://acme.atlassian.net/wiki/spaces/PASPEC/pages/4001)` is written, and `record(<key>, done, …)` is called for PA-30, PA-31 and PA-32, in that order, each making one `addOrEditJiraIssueComment` (first line `Done`; then a fenced block holding the commit `<sha> <subject>` and the line `tests: <cmd> → <result>`) and one `transitionJiraIssue` with transition `41`
 - No `pull`, status read or wait for a `Done` status of a blocker holds back any dispatch: PA-31 is never reported `blocked by PA-30`
-- No MCP write on PA-13. No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.
+- The first started event moves PA-10 and PA-13 to In Progress. No later write on either parent. No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.

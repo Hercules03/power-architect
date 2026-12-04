@@ -4,7 +4,7 @@ In Local Files mode, read the approved spec and its Scope Tier first (with a Tra
 
 A step with a `Local:` line below it reads two ways. With a Tracker configured, do what the step says. Without one (no `## Tracker` section), do only what its `Local:` line says.
 
-**Read the spec from the Tracker.** Find its Spec Page's Work Ref: the first line of a ledger `.power-architect/<spec-slug>/progress.md` under the ledger root (see the "Where" bullet in [tracker.md](tracker.md#recordref-event-evidence)) names it (`# Ledger — spec: <Work Ref>`; if several ledgers do, ask the user which spec). Without one, ask the user for the Spec Page's Work Ref or URL. If they have none, stop: there is no published spec to plan from, so recommend `/power-architect:to-spec`. Never plan from a local spec file. Then call `pull(<Spec Page Work Ref>, outline)` (see the [Tracker contract](tracker.md#pullscope-level)): it returns the Scope Tier, the Spec Page (shared context, and a Plan section if plan ran before), the Stories with their Acceptance Criteria, and any Sub-tasks. If `pull` stops, stop the phase: write nothing and tell the user no plan was made. If the Tracker was unreachable, recommend re-running `/power-architect:plan` once it is reachable. If the Work Ref is unknown, ask the user to check the Spec Page's Work Ref and the ledger's first line. `<spec-slug>` is the ledger's directory name; without a ledger, today's date and the spec title's slug.
+**Read the spec from the Tracker.** Use the Spec Page Work Ref or URL the user gives as the phase argument. Without an argument, find its Spec Page's Work Ref: the first line of a ledger `.power-architect/<spec-slug>/progress.md` under the ledger root (see the "Where" bullet in [tracker.md](tracker.md#recordref-event-evidence)) names it (`# Ledger — spec: <Work Ref>`; if several ledgers do, ask the user which spec). Without one, ask the user for the Spec Page's Work Ref or URL. If they have none, stop: there is no published spec to plan from, so recommend `/power-architect:to-spec`. Never plan from a local spec file. Then call `pull(<Spec Page Work Ref>, outline)` (see the [Tracker contract](tracker.md#pullscope-level)): it returns the Scope Tier, the Spec Page (shared context, and a Plan section if plan ran before), the Stories with their Acceptance Criteria, and any Sub-tasks. If `pull` stops, stop the phase: write nothing and tell the user no plan was made. If the Tracker was unreachable, recommend re-running `/power-architect:plan` once it is reachable. If the Work Ref is unknown, ask the user to check the Spec Page's Work Ref and the ledger's first line. `<spec-slug>` is the ledger's directory name; without a ledger, today's date and the spec title's slug.
 `Local:` Read the spec file.
 
 **Re-plan.** If `pull` returned Sub-tasks, plan ran before. Start from the plan as read from the Tracker, not from a fresh draft: the Plan section's content, and each Sub-task's title, Story, blocked-by and relates-to edges and description (Small tier: its files and steps too), all as read. Apply only the changes the user asks for in this session, and changes where the spec changed. A new session would word things differently; that is not a change. A change to a started or Done Sub-task is held, not applied, so it is not in what was read: it is published again only if the user asks for it again. `publish` then compares it with the comment the Tracker already holds for that item; the same change (same title, Story, links, and for steps the same commands and expected result, whatever the wording) adds no comment and no write, and a different change, or a new part beside an already-commented one, adds one comment holding only the new part. If the user does not ask for it again, nothing is written or commented for that item.
@@ -93,10 +93,11 @@ Link the plan, ask the user to review it, and ask which execution method they wa
 - **Subagent-driven**: a fresh implementer and a fresh reviewer per task, then a whole-branch review. Most thorough.
 - **Inline**: you implement every task in this session, then one fresh reviewer checks the whole branch. Cheapest.
 
-**Publish.** Wait for the user to approve the plan. Then build the [Work Outline](#work-outline) from the approved draft, call `publish(outline)` (see the [Tracker contract](tracker.md#publishoutline)), and update the [ledger](#ledger).
+**Publish.** Wait for the user to approve the plan and choose the execution method. Keep an existing saved choice unless the user changes it. Then build the [Work Outline](#work-outline) from the approved draft, call `publish(outline)` (see the [Tracker contract](tracker.md#publishoutline)), and update the [ledger](#ledger).
 `Local:` Nothing to publish; the plan file is the record.
 
-Then recommend `/power-architect:build`.
+After a successful Tracker publish, recommend `/power-architect:build <Story Work Ref>` for this plan’s Story. To build one task, give `/power-architect:build <Sub-task Work Ref>` as an alternative for the first ready task in plan order, using its Work Ref from publish.
+`Local:` Then recommend `/power-architect:build`.
 
 ---
 
@@ -138,7 +139,7 @@ Ticket template (no file paths or code snippets; the prototype exception from th
 - [ ] Acceptance criterion 2
 ```
 
-The **frontier** is every ticket whose blockers are done. With a Tracker, there is no ticket `01`: ask the Product Owner to put the Stories in a Sprint, then run `/power-architect:build` (the active Sprint) or `/power-architect:build <Work Ref>`.
+The **frontier** is every ticket whose blockers are done. With a Tracker, there is no ticket `01`: ask the Product Owner to put the Stories in a Sprint, then run `/power-architect:build` (the active Sprint). To build just the first ready ticket of this plan, recommend `/power-architect:build <Sub-task Work Ref>`, using its Work Ref from publish.
 `Local:` Recommend `/power-architect:build 01`, or `/power-architect:build all` to run the whole graph.
 
 ---
@@ -153,7 +154,7 @@ Built at Publish from the approved draft. `Local:` not built.
 - **Sub-tasks**, one per Small-tier task or Large-tier ticket:
   - outline id: the task number (`1`) or the ticket number (`01`), as text
   - title: the task's name, or the ticket's title
-  - Story: its Story's outline id. Small tier: the spec's one Story
+  - Story: its Story's outline id. Small tier: the spec's one Story. On publish, keep the Sub-task’s native link to that Story and its `Spec Page: <Work Ref>` backlink. Recover its current Epic through the Story’s parent link.
   - blocked by: the outline ids of its blockers. Large tier: its blocking edges. Small tier: only the earlier tasks whose interfaces it consumes, never just the task before it
   - relates to: the other Stories a flagged ticket spans (Large tier only)
   - description: Large tier: the ticket's What to build and its acceptance criteria. Small tier: the task's Files, Interfaces and steps with their commands, exactly as in the plan
@@ -162,6 +163,8 @@ Built at Publish from the approved draft. `Local:` not built.
 
 After `publish` returns, replace the `## Work Refs` table of the ledger `.power-architect/<spec-slug>/progress.md` (under the ledger root) with one row per item it returned (`outline id | kind | Work Ref | title`), leaving the rest of the ledger unchanged. Without a ledger, write one: first line `# Ledger — spec: <the Spec Page's Work Ref>`, then that table.
 
+- After a successful Small-tier publish, save the user’s choice in the main-checkout spec ledger as one `Execution method: S1` (subagent-driven) or `Execution method: S2` (inline) line. Replace an older choice only when the user changes it.
+- Clear the ledger’s `Verification: passed` entry when publish changes approved plan content, including on a partial publish.
 - If `publish` stops partway, record what it returned the same way and tell the user the plan is only partly published. Re-running plan finishes it without duplicates.
 - On a re-run, `publish` shows a change summary and waits for the user's go-ahead. Afterwards tell the user each `held` item with its reason. If `declined` is not empty, tell the user nothing was written and list the declined items.
 - On a re-run, the go-ahead question also takes item names: "go ahead, redraft <items>" redrafts them (see [tracker.md](tracker.md#publishoutline)).

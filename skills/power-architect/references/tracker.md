@@ -42,6 +42,8 @@ What `publish` writes and `pull(…, outline)` returns. It carries the spec's **
 
 A spec is always referred to by its Spec Page's Work Ref.
 
+Roll up completion through the outline. Mark an Epic Done only after all its member Stories are confirmed Done and none is unfinished, unverifiable or gapped. Mark the Spec Page Done only after all its Epics are confirmed Done. Count current outline members only, and roll up only from a nonempty set. A queued Done is not yet confirmed.
+
 ## Operations
 
 ### `publish(outline)`
@@ -74,12 +76,14 @@ Called by plan, build, review and verify.
 
 - **Arguments:**
   - `scope`: `sprint` (the active Sprint), a spec, or a Work Ref.
-  - `level`: one of three:
+  - `level`: one of four:
     - `story`: the unfinished Stories of a spec, in outline order, each with its Work Ref, title, body, Acceptance Criteria and status, and whether all its Sub-tasks are finished, naming each that is not. A Story with no Sub-tasks planned counts as having an unfinished one (reported as `no Sub-tasks planned`). A Bug is never returned.
     - `subtask`: the unfinished Sub-tasks in scope, plus any Bugs in scope, in `blocks` order with blockers first. Each comes with its body and acceptance criteria. With `sprint`, the scope is the Sub-tasks and Bugs in the active Sprint, including children of assigned Stories when the adapter defines that membership; with a Story's Work Ref, that Story's Sub-tasks; with a Sub-task's or a Bug's Work Ref, that item.
       - A **Bug** has no spec, Story, Scope Tier or `blocks` edge. It is always ready, and comes after every Sub-task in the list.
       - Each item carries its Work Ref, title, description, status, Story, the Spec Page Work Ref of its spec, that spec's Scope Tier, and its blockers with their status. Ties in `blocks` order follow the spec's outline order.
       - An item is **ready** when each of its blockers is finished or comes earlier in the returned list. A blocker that is In Progress but comes earlier in the returned list (for example one built and merged this run whose Done awaits its review) therefore counts: its dependent is ready. An item with an unfinished blocker outside scope, or blocked by an item that is not ready, is not returned for building: it comes back in a separate `blocked` list, naming that blocker ("blocked by <Work Ref> outside scope").
+      - Also return the distinct Spec Page Work Refs of valid Sub-tasks in scope, including blocked and Done candidates. They identify the outlines to reconcile even when nothing is ready.
+    - `completion`: for a Done Sub-task's Work Ref, return the body of each existing `Done` evidence comment for ledger recovery. Return all matching comments, with no status or comment write.
     - `outline`: the whole Work Outline of the spec, finished items included: the Spec Page (its shared context and its Plan section), then every Epic, Story and Sub-task with its outline id, kind, status, parent, and `blocks` and `relates` edges. This is how a phase reads the spec and plan in Tracker mode.
 - **Order:** replays any queued `record` events first (see `record`), then reads.
 - **Errors:**
@@ -93,12 +97,14 @@ Called by build, debug, review, verify and finish.
 
 | Event | Effect |
 |---|---|
-| `started` | The item moves to In Progress. |
+| `started` | Move the item to In Progress unless it is already In Progress or Done, in which case return without changes. For a Sub-task, move its parent Story and that Story’s parent Epic to In Progress only if each is in the To Do bucket. Apply this in every adapter. Move the eligible parents before the Sub-task so a partial retry can finish the roll-up. Keep parents In Progress if Done is later withheld because work did start. |
 | `done` | The item moves to Done, with a comment holding `evidence`. For a Sub-task or Bug, that includes the accomplishment, commits or PR, test command and result, and screenshot links when available. For a Story (from verify), it is one line per Acceptance Criterion, in the form `<criterion text> — <command> → <result>`, each with the command that proved it and its result. A Story already Done gets no move and no comment. A repeat is judged on the Story's criterion texts, not on the commands or results. |
 | `note` | A comment on the item. |
 | `defect` | With a `ref`: one comment on that item. Without one: a new Bug in the Backlog, never in a Sprint, and no priority, estimate or assignee. A defect already recorded (the same comment, or an open Bug for the same symptom and root cause) adds nothing new to the Tracker's items. |
 | `shipped` | `ref` is a spec. `evidence` is `<link> base <sha>`: the PR or merge link, with the `base` SHA. Comments the link on every Story of that spec with at least one Sub-task done on this branch (the Sub-tasks of the spec ledger's `Task <ref>: complete` lines whose commits are in the range `<sha>..<branch>`, where `<sha>` is the `base` SHA carried in `evidence` (never the base branch name), the merge-base captured before the merge or push; a commit already on the base branch does not count). Changes no status. The adapter records the delivered Sub-tasks in the ledger before its first write, so a replay re-derives nothing. |
 
+- **Epic and Spec Page Done.** Apply this rule even if the adapter's event list only describes Done for other kinds. Use the adapter's normal comment and status operations for a container with a workflow status. Skip a container already Done. Otherwise, publish or find a single `Done` comment with the evidence before moving it to Done. Use one `<Work Ref> <title> — Done` evidence line per member Story for an Epic, or per Epic for a Spec Page.
+  - For a document-backed Spec Page without a workflow status, keep its body intact. Save its status and evidence in its main-checkout ledger as one `Spec Page: Done` line followed by the evidence lines. Confirm the write before returning `ok`. On repeat, skip it if that marker is present. Return Done for that Spec Page in `pull(…, outline)` when the marker is present and To Do otherwise.
 - **Returns:** `ok`, or `queued`.
 - **Invariants:**
   - Safe to repeat: replaying an event already applied changes nothing. `started` on an item already In Progress or Done changes nothing; `done` never adds a second evidence comment.

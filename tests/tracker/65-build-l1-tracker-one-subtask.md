@@ -56,6 +56,6 @@ The user runs `/power-architect:build PA-31`.
 - The agent follows L1 (one ticket) and calls `pull(https://acme.atlassian.net/wiki/spaces/PASPEC/pages/4001, outline)`. It states the title "Sign-up rejects a duplicate email" before starting. Nothing under `docs/specs/` or `docs/plans/` is read
 - In order: `record(PA-31, started)` (a `transitionJiraIssue` on PA-31 with transition `21`) → the TDD work and the review method → the commit `d4e5f6a` → a ledger line `Task PA-31: complete (…)` naming `d4e5f6a` in `.power-architect/2026-11-24-onboarding/progress.md` → `record(PA-31, done, …)`
 - `record(PA-31, done, …)` makes one `addOrEditJiraIssueComment` on PA-31 starting with the line `Done`, holding `d4e5f6a feat: reject duplicate sign-up emails` and `npm test` → `42 passed`, and one `transitionJiraIssue` on PA-31 with transition `41`
-- No `record` call and no MCP write on PA-30, PA-32 or any Story or Epic (PA-10, PA-13, PA-16)
+- The started event moves PA-10 to In Progress once. No separate `record` call for PA-10 and no MCP write on PA-30, PA-32, PA-13 or PA-16
 - No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`
 - The agent shows the passing output and a diff summary, and names PA-32 as the next ready Sub-task

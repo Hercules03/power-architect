@@ -92,7 +92,9 @@ In Local Files mode: If the user has an issue tracker configured (for example vi
 
 ## Next-Step Footer (mandatory)
 
-End every response with:
+End every response with the footer below. In Tracker mode, when the phase has identified its scope, add one `Tracker: Spec Page <Work Ref> · Epics <Work Refs>` line per spec after `Artifacts updated`. Use the refs from the outline, the publish result, or the spec ledger's Work Refs table. For a ticket, use its parent Story to identify its Epic. Show the Epics in scope when the phase is narrower than the spec. Omit refs you have not resolved. Follow the phase's existing read and approval rules.
+
+Make each suggested command ready to copy into a fresh session. Pass the Spec Page Work Ref to plan or verify, and the Sub-task or Story Work Ref to build when continuing that work. Use an unscoped build when recommending the active Sprint explicitly. For a branch-scoped command, keep its existing arguments and include the Tracker context in the footer when known. If several specs qualify for the same next phase, give each its own scoped command.
 
 ```text
 ---
@@ -100,5 +102,5 @@ End every response with:
 Artifacts updated: <paths, or "None">
 Next:
 - Run `/power-architect:<command> [args]` to <what happens next>
-- Alternative: `/power-architect:<command>` if you want to <alternative>
+- Alternative: `/power-architect:<command> [args]` if you want to <alternative>
 ```

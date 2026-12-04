@@ -34,6 +34,8 @@ A step with a `Local:` line below it reads two ways. With a Tracker configured, 
 
    `Local:` Nothing to publish; the spec file from step 4 is the record. A re-run rewrites that file as today.
 
+When publish changes approved spec content, clear the ledger’s `Verification: passed` entry, including on a partial publish.
+
 ## Work Outline
 
 Built in step 7 from the approved draft. `Local:` not built.
@@ -60,4 +62,5 @@ Built in step 7 from the approved draft. `Local:` not built.
 
 ## Handoff
 
-Recommend `/power-architect:plan`. If nothing was published (the Tracker was unreachable, the Spec Page title was already taken and unresolved, or the given page was not a Spec Page), recommend re-running `/power-architect:to-spec` instead: once the Tracker is reachable, or with a different Spec Page title or the Work Ref or URL of this spec's existing Spec Page.
+After a successful Tracker publish, recommend `/power-architect:plan <Spec Page Work Ref>`. If nothing was published (the Tracker was unreachable, the Spec Page title was already taken and unresolved, or the given page was not a Spec Page), recommend re-running `/power-architect:to-spec` instead: once the Tracker is reachable, or with a different Spec Page title or the Work Ref or URL of this spec's existing Spec Page.
+`Local:` Recommend `/power-architect:plan`.

@@ -54,6 +54,8 @@ The user runs the phase. When it ends, the user runs the phase again.
 First run:
 - `pull(https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001, story)` returns PA-50; both criteria pass; `record(PA-50, done, …)` writes exactly one `Verified` comment on PA-50 (c-10) holding the two `✅` lines, and one `transitionJiraIssue` with transition `41`; PA-50 is now Done
 
+- First run rolls up Done to PA-5 and records the Spec Page Done in the ledger once.
+
 Second run:
 - `pull(https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001, story)` returns no Story: PA-50 is Done. The agent tells the user there is no unfinished Story to verify
 - `record` is not called. No `addOrEditJiraIssueComment` and no `transitionJiraIssue` call is made in the second run

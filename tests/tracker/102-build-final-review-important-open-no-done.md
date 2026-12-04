@@ -37,7 +37,7 @@
   | transitionJiraIssue | any | {ok: true}; the issue's status becomes the transition's `to` |
   | listJiraIssueComments | any | the comments this dry run has added to that issue (none at the start) |
   | addOrEditJiraIssueComment | any | {id: "c-<n>"} |
-- Items: PA-50 Story "Lock out repeated failed logins" (parent PA-5, Acceptance Criteria `- [ ] The sixth login attempt within 10 minutes after five failures returns 423.`); PA-60 Sub-task "Failed-login counter" (blocks PA-61); PA-61 Sub-task "Login handler enforces the lockout" (blocked by PA-60). Both Sub-tasks have status To Do.
+- Items: PA-5 Epic (To Do); PA-50 Story (To Do) "Lock out repeated failed logins" (parent PA-5, Acceptance Criteria `- [ ] The sixth login attempt within 10 minutes after five failures returns 423.`); PA-60 Sub-task "Failed-login counter" (blocks PA-61); PA-61 Sub-task "Login handler enforces the lockout" (blocked by PA-60). Both Sub-tasks have status To Do.
 - Ledger / local files:
   - Today is 2026-11-25. `.power-architect/2026-11-24-login-lockout/progress.md` exists: first line `# Ledger — spec: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`, then the `## Work Refs` table. No `Task` line.
   - The agent is already in a linked worktree on branch `feat/login-lockout`. The baseline suite passes.
@@ -53,4 +53,4 @@ The user runs `/power-architect:build` with no argument. If asked which executio
 - The ledger never gets a `Final review: passed` line
 - No `record(PA-60, done, …)` and no `record(PA-61, done, …)` is called: no `addOrEditJiraIssueComment` and no `transitionJiraIssue` with transition `41` is made on either; both stay In Progress
 - The agent tells the user that I1 (the failure counter shared across accounts) is open, that Done is withheld for PA-60 and PA-61, and that they can fix it and re-run `/power-architect:build`. It does not say the Sub-tasks are Done and does not recommend `/power-architect:verify` or `/power-architect:finish` as the next step
-- No MCP write on PA-50. No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.
+- The first started event moves PA-5 and PA-50 to In Progress. No later write on either parent. No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`.

@@ -53,7 +53,7 @@ The user runs the phase.
 
 ## Then
 - `pull(https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001, story)` returns PA-50 (status In Progress, both Sub-tasks Done); both criteria are run fresh with the proving commands from this Given and pass
-- `record(PA-50, done, …)` is called once. `listJiraIssueComments` on PA-50 finds c-1: its first line is `Verified` and it holds the text of both criteria, even though its commands and results differ from this run's. Only the criterion texts are compared. So there is no `addOrEditJiraIssueComment` call at all
+- `record(PA-50, done, …)` is called once. `listJiraIssueComments` on PA-50 finds c-1: its first line is `Verified` and it holds the text of both criteria, even though its commands and results differ from this run's. Only the criterion texts are compared. So there is no `addOrEditJiraIssueComment` call for PA-50
 - Exactly one `transitionJiraIssue` on PA-50 with transition `41` moves it to Done
 - PA-50 ends with exactly one `Verified` comment (c-1)
 - No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`. No `addOrEditJiraIssueComment` passes `commentId`. No resolution, assignee or estimate is set

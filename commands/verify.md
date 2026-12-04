@@ -1,6 +1,6 @@
 ---
 description: "Evidence before claims: run the proving commands and check every spec requirement"
-argument-hint: "[claim to verify]"
+argument-hint: "[Spec Page Work Ref or claim to verify]"
 ---
 
 Use the `power-architect` skill. Run its `verify` phase by following `references/verify.md` inside that skill exactly, applying the skill's Scope Tier routing and file conventions.
