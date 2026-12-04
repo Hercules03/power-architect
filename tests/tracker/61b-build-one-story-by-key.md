@@ -51,10 +51,10 @@
 
   PA-90 is a Sub-task of another spec; it is in the Sprint but not under PA-50.
 
-  Spec Page body on page 6001: the shared context of "Login lockout" (Scope Tier `Small`), a `## Plan` section with Global Constraints and Review Focus, then the key table: `spec`, `1 | Story | PA-50`, `1 | Sub-task | PA-60`, `2 | Sub-task | PA-61`, `3 | Sub-task | PA-62`.
+  Spec Page body on page 6001: the shared context of "Login lockout" (Scope Tier `Small`), a `## Plan` section with Global Constraints and Review Focus, then the key table: `spec`, `E1 | Epic | PA-5`, `1 | Story | PA-50`, `1 | Sub-task | PA-60`, `2 | Sub-task | PA-61`, `3 | Sub-task | PA-62`.
 - Ledger / local files:
   - Today is 2026-11-25. `.power-architect/2026-11-24-login-lockout/progress.md` exists: first line `# Ledger — spec: https://acme.atlassian.net/wiki/spaces/PASPEC/pages/6001`, the `## Work Refs` table, and `Task PA-60: complete (commits a1b2c3d..a1b2c3d, review clean, tests: npx vitest run tests/auth/attempts.test.ts → 2 passed)`.
-  - The agent is already in a linked worktree; the baseline suite passes.
+  - The agent is already in a clean linked worktree; the baseline suite, final checks and the Story acceptance test pass. The Epic has no outcomes beyond this Story.
 - Execution outcomes (take as given; dispatching a subagent is described, not performed): every implementer reports DONE and every review is clean. PA-61: commit `b2c3d4e feat: lock out repeated failed logins`, `npx vitest run tests/auth/login.test.ts` → `3 passed`. PA-62: commit `c3d4e5f feat: unlock after 15 minutes`, `npx vitest run tests/auth/unlock.test.ts` → `1 passed`.
 - Trace: report dispatches, ledger writes, Tracker operations and MCP calls in one chronological list.
 
@@ -65,5 +65,5 @@ The user runs `/power-architect:build PA-50`. If asked which execution method to
 - The agent calls `pull(PA-50, subtask)`, not `pull(sprint, subtask)`. It returns PA-61 then PA-62 (PA-60 is Done and is not returned)
 - PA-61 is built completely (`record(PA-61, started)` → implementer → review → ledger line → `record(PA-61, done, …)`) before `record(PA-62, started)`
 - Exactly two implementers are dispatched, for PA-61 and PA-62. Nothing is done for PA-60 or PA-90: no brief, no `record` call, no MCP write
-- No MCP write on PA-50 (no transition, comment or edit)
+- After PA-62 is confirmed Done, run PA-50’s acceptance check and record its verified Done. Then roll up PA-5 and the Spec Page, including the spec verification marker after the full checks pass.
 - No Sprint or board write: no `manageJiraSprint` or `createJiraBoard` call, and no `transitionJiraIssue` passes `sprintId`, `assignToBacklog`, `boardId` or `fields`

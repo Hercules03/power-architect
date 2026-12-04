@@ -83,7 +83,7 @@ In Tracker mode the selected adapter holds the specs, plans, work items and stat
 | --- | --- | --- |
 | `to-spec` | the Spec Page, on a re-run | Spec Page, Epics, Stories |
 | `plan` | the spec (Spec Page, Stories) | Sub-tasks, links, the Spec Page's Plan section |
-| `build` | the active Sprint (or one Work Ref): Sub-tasks and Bugs | In Progress when work starts; Done with an evidence comment only after the review passes (the task review for S1 and L1, the spec's final review for S2 and L2, a Bug's own Bug review for Bugs) |
+| `build` | the active Sprint, or a named Spec Page, Epic, Story or individual ticket | In Progress when work starts; Done with an evidence comment only after the review passes (the task review for S1 and L1, the relevant Story or wave review for a named container, the final review for other S2 and L2 work, and a Bug's own review for Bugs). Named Specs, Epics and Stories build their descendants in declared wave order and verify completed Stories, Epics and Specs automatically |
 | `debug` | open Bugs | a comment on the item, or a Backlog Bug |
 | `review` | the spec | comments on the current item |
 | `verify` | the spec's Stories | Story to Done with a Verified comment |

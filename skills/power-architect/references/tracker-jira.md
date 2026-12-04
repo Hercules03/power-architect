@@ -238,7 +238,7 @@ Read first, then (on a re-run) get one go-ahead, then write. Make no write befor
 8. **Spec Page.** Start from the body step 2 read, and keep its shared context exactly as read.
    - **Plan section**: `## Plan`, after the shared context and before the key table.
      - Small tier: `**Goal:**`, `**Architecture:**` and `**Tech Stack:**` lines, then `### Global Constraints` and `### Review Focus`, as in the approved plan header.
-     - Large tier: a table `| ticket | title | Blocked by |`, one row per ticket in outline order (`None` when nothing blocks it).
+     - Large tier: a table `| ticket | title | Blocked by |`, one row per ticket in outline order (`None` when nothing blocks it). Add a `Wave` column when wave assignments are present in the approved Plan section.
 
      If the page already has a `## Plan` section equal to this after normalising, keep it exactly as read. Otherwise write this one in its place.
    - **Key table**: every row read for the Spec Page, Epics and Stories, unchanged; then the Sub-tasks in outline order (`<outline id> | Sub-task | <key> | <title>`, a held Sub-task with its title as read); then each removed Sub-task with outline id `—` and its title as read. Every recorded row stays, and no Work Ref changes.
@@ -272,7 +272,7 @@ Implements [`pull(scope, level)`](tracker.md#pullscope-level).
 4. **Read** each recorded Epic, Story and Sub-task with `getJiraIssue` (`view: full`, Markdown): summary, description, status, parent and issue links.
 5. **Return** the Work Outline:
    - the Scope Tier, from the page's Scope Tier section
-   - the Spec Page: its Work Ref, title, shared context and Plan section
+   - the Spec Page: its Work Ref, title, shared context, Plan section and status from the contract’s ledger-backed Spec Page rule
    - each item with its outline id, kind, Work Ref, summary, description, status and parent. A Story's Acceptance Criteria are the `- [ ]` lines under its `## Acceptance Criteria`. A Sub-task also has its blocked-by and relates sets, as [Plan publish](#plan-publish) step 2 defines them. An item with outline id `—` comes back marked removed.
 
 ### `story`
@@ -286,12 +286,13 @@ Implements [`pull(scope, level)`](tracker.md#pullscope-level).
 
 ### `subtask`
 
-`scope` is `sprint`, or a Work Ref: a Sub-task's, a Bug's or a Story's key. Reads only, apart from [Replay](#replay).
+`scope` is `sprint`, a Spec Page URL, or an Epic, Story, Sub-task or Bug key. Reads only, apart from [Replay](#replay).
 
 1. **Reach Jira** and [replay](#replay) the queue, as for `outline`. If either stops, stop: tell the user Jira can't be reached, so nothing was read and nothing should be built, and that `/mcp` reconnects the Rovo MCP server.
 2. **Candidates.**
    - `sprint`: `getJiraBoardSprintData` with `boardId` the `board` value, with its issues. It reads the active Sprint by default: never pass a `sprintId` or `sprintName`. If `discover` does not find the tool, use `searchJiraIssuesUsingJql` with `project = <project> AND sprint in openSprints() AND issuetype in ("<type-subtask>", "<type-bug>")` (that this JQL works through Rovo is unverified). If there is no active Sprint, stop: tell the user there is no active Sprint to build, and that the Product Owner starts one in Jira. Keep the issues of type `type-subtask` or `type-bug`.
-   - A Work Ref: `getJiraIssue` on it. If there is no such issue, stop and report the unknown Work Ref (not an unreachable Tracker): tell the user to check the Work Ref and the ledger's first line. A `type-subtask` or `type-bug` issue is the only candidate. For a `type-story` issue, the candidates are its Sub-tasks: `searchJiraIssuesUsingJql` with `parent = <key>`. For any other type, stop and tell the user build takes a Sub-task, a Bug or a Story.
+   - A Spec Page URL: resolve it through the outline read. Take all its current Sub-tasks.
+   - An issue key: read it with `getJiraIssue`. A `type-subtask` or `type-bug` issue is the only candidate. For a `type-epic` or `type-story` issue, resolve the owning page from its spec backlink or recorded outline membership. Use the current parent links in that outline to collect its descendant Sub-tasks. Return the requested container metadata. If the item or page is unknown, or the parent hierarchy does not match the published outline, stop and report the ref and reason.
 3. **Keep Done Sub-tasks for provenance.** Include them when collecting Spec Page Work Refs in step 5. Exclude all Done candidates from readiness and the build list.
 4. **Read** each Sub-task candidate and each unfinished Bug with `getJiraIssue` (`view: full`, Markdown): summary, description, status, parent and issue links. Its **blockers** are the issues joined to it by a `link-blocks` link in which it is the blocked side, as [Plan publish](#plan-publish) step 2 defines it. Read each blocker that is not a candidate with `getJiraIssue`, for its status.
 5. **Spec.** A `type-bug` candidate has no spec, Story, tier or blockers: skip this step and step 6's ordering for it. A candidate's spec is the page its description's `Spec Page: <URL>` line names; that URL is the Spec Page's Work Ref. Read each distinct Spec Page once with `getConfluenceContent` (Markdown): its Scope Tier section gives the tier, and its key table gives each Sub-task's outline id. A candidate with no `Spec Page:` line, or listed neither in its page's key table nor in that spec's ledger `## Work Refs` rows, is not built: put it in `blocked` as "not from a published spec".
@@ -304,10 +305,10 @@ Reach Jira and replay as for `outline`. Read the Sub-task by key and confirm it 
 
 ## record
 
-Implements [`record(ref?, event, evidence)`](tracker.md#recordref-event-evidence) for `started`, `done` (a Sub-task, a Bug or a Story), [`shipped`](#shipped) and [`defect`](#defect). One call at a time, passing `cloudId` on each.
+Implements [`record(ref?, event, evidence)`](tracker.md#recordref-event-evidence) for `started`, `done`, [`shipped`](#shipped) and [`defect`](#defect). One call at a time, passing `cloudId` on each.
 
-1. **Read** the item with `getJiraIssue`: its status and issue type. `shipped` has no single item: go to [`shipped`](#shipped).
-2. **`started`.** If the status is in `status-in-progress` or `status-done`, do nothing (no transition, no comment) and return `ok`. Otherwise, for a Sub-task, read its parent Story and that Story’s parent Epic. [Move](#moving-an-item) the Epic and Story, in that order, to the first status of `status-in-progress` only when each is in `status-todo`. Then [move](#moving-an-item) the item to the first status of `status-in-progress`.
+1. **Read** the item with `getJiraIssue`: its status and issue type. For Spec Page `done`, use the contract’s ledger-backed Spec Page rule. For `shipped`, go to [`shipped`](#shipped).
+2. **`started`.** Return `ok` if the status is in `status-done`. For a Sub-task, even one already in `status-in-progress`, read its parent Story and that Story’s parent Epic. Check their project and issue types before moving either. [Move](#moving-an-item) the Epic and Story, in that order, to the first status of `status-in-progress` only when each is in `status-todo`. Then [move](#moving-an-item) the item to the first status of `status-in-progress` only if it is outside that bucket.
 3. **`done`** (Sub-task or Bug only; a Story's is below), in this order. A Done item is never pulled again, so a crash between the two steps must leave the comment written and the move still to do:
    1. **Comment.** Use this format, including the accomplishment and any screenshot links when supplied. Keep the commit lines and the `tests:` line inside one fenced block:
       ````
@@ -338,6 +339,8 @@ Implements [`record(ref?, event, evidence)`](tracker.md#recordref-event-evidence
    2. **Move** it to the first status of `status-done`.
 
    Never touch its Sub-tasks or its Epic.
+
+**`done` on an Epic.** Skip an Epic already Done. Use `listJiraIssueComments` to look for a comment starting with `Done` followed by the same roll-up and check evidence. If missing, add it once with `addOrEditJiraIssueComment`. Then [move](#moving-an-item) the Epic to the first status of `status-done` and return `ok` after the transition succeeds.
 
 ### `shipped`
 

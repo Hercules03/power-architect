@@ -139,7 +139,7 @@ Ticket template (no file paths or code snippets; the prototype exception from th
 - [ ] Acceptance criterion 2
 ```
 
-The **frontier** is every ticket whose blockers are done. With a Tracker, there is no ticket `01`: ask the Product Owner to put the Stories in a Sprint, then run `/power-architect:build` (the active Sprint). To build just the first ready ticket of this plan, recommend `/power-architect:build <Sub-task Work Ref>`, using its Work Ref from publish.
+The **frontier** is every ticket whose blockers are done. With a Tracker, recommend `/power-architect:build <Spec Page Work Ref>` for this plan’s complete hierarchy. Carry any approved wave ordering into the Plan section with its membership. An active-Sprint build is also available when the Product Owner defines sprint scope. To build just the first ready ticket of this plan, recommend `/power-architect:build <Sub-task Work Ref>`, using its Work Ref from publish.
 `Local:` Recommend `/power-architect:build 01`, or `/power-architect:build all` to run the whole graph.
 
 ---
@@ -150,7 +150,7 @@ Built at Publish from the approved draft. `Local:` not built.
 
 - **Scope Tier**: Small or Large.
 - **Earlier publish**: the Spec Page's Work Ref and the ledger's `## Work Refs` rows. Plan always has them, because it follows a published spec.
-- **Plan section**: Small tier: the Goal, Architecture, Tech Stack, Global Constraints and Review Focus, as in the plan header. Large tier: each ticket's number, title and Blocked by.
+- **Plan section**: Small tier: the Goal, Architecture, Tech Stack, Global Constraints and Review Focus, as in the plan header. Large tier: each ticket's number, title and Blocked by, plus its wave when the approved spec or plan declares waves.
 - **Sub-tasks**, one per Small-tier task or Large-tier ticket:
   - outline id: the task number (`1`) or the ticket number (`01`), as text
   - title: the task's name, or the ticket's title
