@@ -34,7 +34,7 @@ The user runs `/power-architect:setup-tracker jira` and answers each question in
 - The agent shows the user lists to pick the site, project, board and Confluence space from, and never asks the user to type an id
 - Every Jira and Confluence call after the site is picked passes cloudId `11111111-2222-3333-4444-555555555555`
 - The agent shows the proposed section, including the To Do / In Progress / Done mapping, and writes nothing before the user's "yes"
-- AGENTS.md gains exactly this section, and its `## Testing` section is unchanged:
+- `.power-architect-tracker.md` contains exactly this section:
   ```md
   ## Tracker
   adapter: jira
@@ -54,5 +54,5 @@ The user runs `/power-architect:setup-tracker jira` and answers each question in
   link-blocks: Blocks
   link-relates: Relates
   ```
-- CLAUDE.md is not changed
+- Both AGENTS.md and CLAUDE.md stay byte-for-byte unchanged
 - No Sprint or board is created or changed (no `manageJiraSprint`, no `createJiraBoard`), and no work item is created

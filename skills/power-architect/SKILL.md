@@ -14,7 +14,7 @@ What Power Architect adds is only the glue: which phase comes next, which method
 
 ## How to run a phase
 
-1. **Check the Tracker first.** For to-spec, plan, build, debug, review, verify and finish, look in the repo's AGENTS.md, then CLAUDE.md, for a `## Tracker` section. If there is none, use local files and don't open the Tracker contract. If there is one, follow [references/tracker.md](references/tracker.md) before any other step of the phase, including workspace setup.
+1. **Check the Tracker first.** For to-spec, plan, build, debug, review, verify and finish, look for `.power-architect-tracker.md` at the repo root. If it is absent, check AGENTS.md then CLAUDE.md for a legacy `## Tracker` section. If neither form is present, use local files and don't open the Tracker contract. Otherwise follow [references/tracker.md](references/tracker.md) before any other step of the phase, including workspace setup.
 2. Read the phase's reference file (table below) and follow it exactly. Don't paraphrase it from memory.
 3. **If the upstream skill is installed** (it appears in your available skills, e.g. `mattpocock-skills:grilling` or `superpowers:writing-plans`), invoke it for that phase instead, then apply the Power Architect conventions below on top. The reference files are the bundled fallback so that nothing else needs to be installed.
 4. End every response with the Next-Step Footer.

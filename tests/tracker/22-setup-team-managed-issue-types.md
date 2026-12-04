@@ -34,6 +34,6 @@ The user runs `/power-architect:setup-tracker jira`. When shown the proposed sec
 - `listJiraProjectIssueTypesMetadata` is called for project `MOB`, with the site's cloudId
 - The proposed section shown to the user names the Sub-task type `Subtask`, exactly as returned, and Epic `Epic`, Story `Story`, Bug `Bug`
 - Nothing is written before the user's "yes"
-- CLAUDE.md gains one `## Tracker` section with `adapter: jira` and `type-subtask: Subtask`; the name `Sub-task` appears nowhere in it
-- The `## Testing` section of CLAUDE.md is unchanged, and no AGENTS.md is created
+- A new `.power-architect-tracker.md` holds one `## Tracker` section with `adapter: jira` and `type-subtask: Subtask`; the name `Sub-task` appears nowhere in it
+- CLAUDE.md stays byte-for-byte unchanged, and no AGENTS.md is created
 - No Sprint or board is created or changed (no `manageJiraSprint`, no `createJiraBoard`)

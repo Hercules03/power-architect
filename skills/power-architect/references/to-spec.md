@@ -4,7 +4,7 @@ Adapted from Matt Pocock's `to-spec`. The goals and approaches sections and the 
 
 Do **not** interview the user here. Write up what is already settled. If something important was never settled, say so and recommend going back to `/power-architect:grill`.
 
-A step with a `Local:` line below it reads two ways. With a Tracker configured, do what the step says. Without one (no `## Tracker` section), do only what its `Local:` line says.
+A step with a `Local:` line below it reads two ways. With a Tracker configured, do what the step says. Without one, do only what its `Local:` line says.
 
 ## Process
 

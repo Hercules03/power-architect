@@ -1,6 +1,6 @@
 {
   "name": "power-architect",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "description": "Integrates Matt Pocock's skills and Superpowers into one pipeline: grill, design-interface, to-spec, plan, build, debug, review, verify, finish, retro. Optional Plane or Jira + Confluence tracker mode (setup-tracker), plus independent BookStack wiki support.",
   "author": { "name": "Hercules03" },
   "repository": "https://github.com/Hercules03/power-architect",

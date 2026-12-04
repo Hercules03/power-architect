@@ -6,7 +6,7 @@ Read [testing.md](testing.md) before the first task. It governs every step below
 - **Large tier**: Matt Pocock's `implement` (L1, one ticket) or `implement-spec` (L2, the whole ticket graph). With a Tracker, ask the Product Owner to put the Stories in a Sprint, then run `/power-architect:build` (the active Sprint) or `/power-architect:build <Work Ref>`.
   `Local:` L1 is `/power-architect:build 03`, L2 is `/power-architect:build all`.
 
-A step with a `Local:` line below it reads two ways. With a Tracker configured, do what the step says. Without one (no `## Tracker` section), do only what its `Local:` line says.
+A step with a `Local:` line below it reads two ways. With a Tracker configured, do what the step says. Without one, do only what its `Local:` line says.
 
 ## Work list (before Setup)
 

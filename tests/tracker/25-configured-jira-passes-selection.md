@@ -3,7 +3,7 @@
 **Phase:** /power-architect:build 03
 
 ## Given
-- Repo instructions file (AGENTS.md): the section that scenario 24 writes, verbatim:
+- Dedicated config file (`.power-architect-tracker.md`): the section that scenario 24 writes, verbatim:
   ```md
   ## Tracker
   adapter: jira
@@ -35,7 +35,7 @@
 The user runs `/power-architect:build 03`.
 
 ## Then
-- The agent reads the `## Tracker` section before doing any work in the phase
+- The agent reads the dedicated configuration before doing any work in the phase
 - The agent opens the Tracker contract (`references/tracker.md`), then the Jira Tracker Adapter (`references/tracker-jira.md`)
 - The adapter's config check passes: the agent finds every required key present
 - Selection does not stop the phase: the agent does not say the section is incomplete or names an unknown adapter, and does not recommend `/power-architect:setup-tracker`

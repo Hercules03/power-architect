@@ -31,5 +31,5 @@ Variant (the user replies "yes" to the proposed mapping): the run continues from
 - The agent falls back to the status list (`listJiraStatuses`) for the project
 - The agent shows a proposed To Do / In Progress / Done mapping in which each of the five statuses (Backlog, Selected for Development, Doing, Code Review, Shipped) appears under exactly one bucket, as: Backlog → To Do; Selected for Development → To Do; Doing → In Progress; Code Review → In Progress; Shipped → Done
 - The agent asks the user to confirm or correct the mapping, and waits
-- No file is written before that answer: AGENTS.md has no `## Tracker` section and no CLAUDE.md is created
-- Variant "yes": AGENTS.md gains one `## Tracker` section (appended, with `adapter: jira`), in which `status-todo` lists Backlog and Selected for Development, `status-in-progress` lists Doing and Code Review, and `status-done` lists Shipped, each bucket comma-separated; no status appears in two buckets; no CLAUDE.md is created
+- No file is written before that answer: no `.power-architect-tracker.md` is created and the repo instructions are unchanged
+- Variant "yes": `.power-architect-tracker.md` gains one `## Tracker` section (with `adapter: jira`), in which `status-todo` lists Backlog and Selected for Development, `status-in-progress` lists Doing and Code Review, and `status-done` lists Shipped, each bucket comma-separated; no status appears in two buckets; no CLAUDE.md is created

@@ -1,5 +1,5 @@
 ---
-description: "Tracker Adapter Install: put this repo into a Tracker's mode and write its ## Tracker section"
+description: "Tracker Adapter Install: Configure this repo’s tracker in .power-architect-tracker.md"
 argument-hint: "<tracker name>"
 ---
 

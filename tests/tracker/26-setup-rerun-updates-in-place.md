@@ -1,4 +1,4 @@
-# 26: Re-running setup updates the existing `## Tracker` section in place
+# 26: Setup migrates legacy Tracker settings to the dedicated file after approval
 
 **Phase:** /power-architect:setup-tracker jira
 
@@ -34,11 +34,10 @@
 - Ledger / local files: none relevant
 
 ## When
-The user runs `/power-architect:setup-tracker jira` again and picks project `PA`. When shown the proposed section and status mapping, the user replies "yes".
+The user runs `/power-architect:setup-tracker jira` again and picks project `PA`. When shown the proposed section and status mapping, the user replies "yes". Repeat the dry run with the user declining the final proposal.
 
 ## Then
-- The agent finds the existing `## Tracker` section in CLAUDE.md and says it will be replaced
-- CLAUDE.md still has exactly one `## Tracker` heading, now with `project: PA`, `board: 12` and every other key of a complete section; `project: WEB` and `board: 13` are gone
-- The `# Project notes` heading and the `## Testing` section of CLAUDE.md are unchanged
-- AGENTS.md is unchanged: no `## Tracker` section is added there
+- The agent identifies the legacy configuration and shows the complete proposed `.power-architect-tracker.md`. It tells the user the new file will take precedence.
+- On approval, the new file contains `project: PA`, `board: 12` and every required key. Later selection uses the dedicated file even though CLAUDE.md still names project WEB.
+- Both AGENTS.md and CLAUDE.md stay byte-for-byte unchanged. On decline, the dedicated file is absent and selection still uses the legacy section.
 - No Sprint or board is created or changed (no `manageJiraSprint`, no `createJiraBoard`)

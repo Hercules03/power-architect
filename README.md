@@ -66,11 +66,11 @@ cp -r templates/docs ./docs
 | `/power-architect:verify` | Superpowers `verification-before-completion` | evidence for every claim |
 | `/power-architect:finish` | Superpowers `finishing-a-development-branch` | merge, PR, or keep |
 | `/power-architect:retro` | Matt `retro` | environment improvements, most severe first |
-| `/power-architect:setup-tracker` | Tracker Adapter Install | `## Tracker` section in AGENTS.md or CLAUDE.md |
+| `/power-architect:setup-tracker` | Tracker Adapter Install | `.power-architect-tracker.md` at the repo root |
 
 ## Tracker mode
 
-In Tracker mode the selected adapter holds the specs, plans, work items and status. The repo holds the versioned Knowledge Docs (`GLOSSARY.md`, ADRs, DESIGN.md, AGENTS.md). Without a `## Tracker` section the pipeline runs in Local Files mode.
+In Tracker mode the selected adapter holds the specs, plans, work items and status. The repo holds the versioned Knowledge Docs (`GLOSSARY.md`, ADRs, DESIGN.md, AGENTS.md). Setup saves tracker settings in `.power-architect-tracker.md` after confirmation. Existing `## Tracker` sections in AGENTS.md or CLAUDE.md still work when that file is absent. With neither form present, the pipeline runs in Local Files mode.
 
 - **Plane.** Connect the `plane` MCP server and run `/power-architect:setup-tracker plane` to select a project and confirm the state mapping. Plane holds the spec, plan, work items and Cycles. The skill uses Project Pages when the server exposes them through MCP and a dedicated Plane work item for each spec otherwise. See the [Plane adapter](skills/power-architect/references/tracker-plane.md#install).
 - **Jira + Confluence.** Connect and sign in to the Atlassian Rovo MCP server. Run `/power-architect:setup-tracker jira` to select a Jira Cloud project with a Scrum board and a Confluence space, confirm status mapping, and write the repo's `## Tracker` section.
